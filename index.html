@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HACCP Pro | Contratos & Indicadores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #eef2f5;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #0f5e46;
+            color: white;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo svg {
+            width: 44px;
+            height: 44px;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            color: #0f5e46;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 0 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Página inicial com imagem e indicadores resumidos */
+        .home-simples {
+            text-align: center;
+        }
+
+        .home-image {
+            max-width: 100%;
+            margin-bottom: 24px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .home-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .dashboard-resumo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 32px 0 20px;
+        }
+
+        .indicador-card {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 18px 24px;
+            min-width: 150px;
+            text-align: center;
+            border: 1px solid #e2edf0;
+            transition: 0.2s;
+        }
+
+        .indicador-valor {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f5e46;
+        }
+
+        .indicador-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #5b6e68;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+
+        .btn-acao {
+            background: #0f5e46;
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin: 6px;
+        }
+
+        .btn-secundario {
+            background: #e9ecef;
+            color: #2c5a4e;
+        }
+
+        /* Formulário novos campos */
+        h2 {
+            margin-bottom: 24px;
+            color: #1e3a34;
+            font-weight: 600;
+            font-size: 1.5rem;
+            border-left: 4px solid #0f5e46;
+            padding-left: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 700;
+            color: #1e4a3e;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            outline: none;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #0f5e46;
+            box-shadow: 0 0 0 3px rgba(15,94,70,0.12);
+        }
+
+        .save-btn {
+            background: #0f5e46;
+            color: white;
+            width: 100%;
+            padding: 13px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #0a4735;
+        }
+
+        /* Tabela ajustada para novos campos */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        th {
+            background: #0f5e46;
+            color: white;
+            padding: 12px 10px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #edf2f7;
+            color: #2d3e38;
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background-color: #fafefc;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #8ba39a;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-pequeno {
+            background: #f1f5f9;
+            color: #2d4a44;
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-export {
+            background: #1e3a34;
+            color: white;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1e2f2a;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            z-index: 1000;
+            animation: fadeSlide 0.3s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateX(30px);}
+            to { opacity: 1; transform: translateX(0);}
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c8a80;
+            font-size: 0.75rem;
+            border-top: 1px solid rgba(15,94,70,0.15);
+        }
+
+        footer a {
+            color: #0f5e46;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 680px) {
+            header { flex-direction: column; text-align: center; }
+            .container { padding: 0 16px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="45" fill="#FFFFFF" stroke="#fff" stroke-width="1"/>
+            <path d="M50 20 C65 35 70 55 50 80 C30 55 35 35 50 20" fill="#fff" opacity="0.9"/>
+            <circle cx="50" cy="45" r="7" fill="#0f5e46"/>
+        </svg>
+        <h1>HACCP Pro</h1>
+    </div>
+    <nav>
+        <button class="nav-btn" onclick="showSection('home')">Início</button>
+        <button class="nav-btn" onclick="showSection('create')">Novo</button>
+        <button class="nav-btn" onclick="showSection('list')">Lista</button>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- PÁGINA INICIAL com indicadores dinâmicos -->
+    <div id="home" class="card home-simples">
+        <div class="home-image">
+            <img src="1000012143.png" alt="Figiere alimentar & Controlo de pragas GROUP" onerror="this.onerror=null; this.src='https://placehold.co/800x280/e0f0ea/1e6b50?text=HACCP+Management'">
+        </div>
+        <h2>Monitorização de Contratos HACCP</h2>
+        <p>Gestão de objetivos, visitas e indicadores de desempenho</p>
+        
+        <!-- Indicadores resumo dinâmicos -->
+        <div class="dashboard-resumo" id="resumoIndicadores">
+            <div class="indicador-card"><div class="indicador-valor" id="totalContratos">0</div><div class="indicador-label">Total Contratos</div></div>
+            <div class="indicador-card"><div class="indicador-valor" id="totalVisitas">0</div><div class="indicador-label">Visitas Planeadas</div></div>
+            <div class="indicador-card"><div class="indicador-valor" id="valorTotal">0 €</div><div class="indicador-label">Receita Total</div></div>
+            <div class="indicador-card"><div class="indicador-valor" id="mediaVisitas">0</div><div class="indicador-label">Média Visitas/Contrato</div></div>
+        </div>
+
+        <div>
+            <button class="btn-acao" onclick="showSection('create')">➕ Novo Contrato</button>
+            <button class="btn-acao btn-secundario" onclick="showSection('list')">📋 Ver Listagem</button>
+        </div>
+    </div>
+
+    <!-- FORMULÁRIO com novos campos: nome comercial, data, cliente, valor, n visitas, objetivo, indicadores -->
+    <div id="create" class="card hidden">
+        <h2>📝 Novo Contrato / Plano HACCP</h2>
+        <form id="clienteForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nome Comercial *</label>
+                    <input type="text" id="nome_comercial" placeholder="Ex: Higiene Total S.A." required>
+                </div>
+                <div class="form-group">
+                    <label>Data do Contrato</label>
+                    <input type="date" id="data_contrato">
+                </div>
+                <div class="form-group">
+                    <label>Cliente (Nome/Empresa)</label>
+                    <input type="text" id="cliente" placeholder="Nome do responsável ou empresa">
+                </div>
+                <div class="form-group">
+                    <label>Valor (€)</label>
+                    <input type="number" id="valor" step="0.01" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Nº Visitas / Ano</label>
+                    <input type="number" id="n_visitas" min="0" value="4" placeholder="Ex: 12">
+                </div>
+                <div class="form-group">
+                    <label>Objetivo do Contrato</label>
+                    <textarea id="objetivo" rows="2" placeholder="Ex: Implementação de planos HACCP, auditorias e formação"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Indicadores (KPI's)</label>
+                    <textarea id="indicadores" rows="2" placeholder="Ex: Conformidade ≥95%, visitas realizadas, não conformidades resolvidas"></textarea>
+                </div>
+            </div>
+            <button type="submit" class="save-btn">💾 Guardar Contrato</button>
+        </form>
+        <p style="margin-top: 16px; font-size: 0.7rem; text-align: center; color: #8ba39a;">Campos com * são obrigatórios</p>
+    </div>
+
+    <!-- LISTAGEM com novos campos e indicadores visuais -->
+    <div id="list" class="card hidden">
+        <h2>📋 Contratos & Indicadores</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Nome Comercial</th><th>Data</th><th>Cliente</th><th>Valor (€)</th><th>Nº Visitas</th><th>Objetivo</th><th>Indicadores</th><th style="width:60px"></th></tr>
+                </thead>
+                <tbody id="listaClientes"></tbody>
+            </table>
+        </div>
+        <div class="action-buttons">
+            <button class="btn-pequeno" onclick="carregarContratos()">🔄 Actualizar</button>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-pequeno btn-export" onclick="exportarCSV()">📎 Exportar CSV</button>
+                <button class="btn-pequeno btn-export" onclick="copiarTabela()">📋 Copiar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <a href="https://www.henriqueguimaraes.pt" target="_blank">www.henriqueguimaraes.pt</a> • Consultoria HACCP • Indicadores de desempenho
+</footer>
+
+<script>
+    // Sistema com localStorage + fallback para demonstração completa
+    let useBackend = false; // manter apenas localStorage para demo fluida (sem necessidade de PHP)
+
+    function showMessage(msg, isError = false) {
+        let toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.style.background = isError ? '#b91c1c' : '#0f5e46';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2700);
+    }
+
+    // --- Operações CRUD adaptadas aos novos campos ---
+    function getContratos() {
+        return JSON.parse(localStorage.getItem('haccp_contratos') || '[]');
+    }
+
+    function salvarContrato(dados) {
+        let contratos = getContratos();
+        const novo = {
+            id: Date.now(),
+            nome_comercial: dados.nome_comercial,
+            data_contrato: dados.data_contrato || new Date().toISOString().slice(0,10),
+            cliente: dados.cliente,
+            valor: parseFloat(dados.valor) || 0,
+            n_visitas: parseInt(dados.n_visitas) || 0,
+            objetivo: dados.objetivo,
+            indicadores: dados.indicadores
+        };
+        contratos.push(novo);
+        localStorage.setItem('haccp_contratos', JSON.stringify(contratos));
+        return true;
+    }
+
+    async function deletarContrato(id) {
+        let contratos = getContratos();
+        const novos = contratos.filter(c => c.id != id);
+        localStorage.setItem('haccp_contratos', JSON.stringify(novos));
+        return true;
+    }
+
+    // --- Render Tabela ---
+    async function carregarContratos() {
+        const contratos = getContratos();
+        const tbody = document.getElementById("listaClientes");
+        if(!tbody) return;
+        if(contratos.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" class="empty-state">📭 Nenhum contrato registado. Crie o primeiro.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = "";
+        contratos.forEach(c => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = c.nome_comercial || '—';
+            row.insertCell(1).innerText = c.data_contrato || '—';
+            row.insertCell(2).innerText = c.cliente || '—';
+            row.insertCell(3).innerText = `€ ${c.valor.toFixed(2)}`;
+            row.insertCell(4).innerText = c.n_visitas;
+            // objetivo e indicadores (truncados para visualização)
+            let objShort = c.objetivo ? (c.objetivo.length > 50 ? c.objetivo.substring(0,50)+'…' : c.objetivo) : '—';
+            let indShort = c.indicadores ? (c.indicadores.length > 50 ? c.indicadores.substring(0,50)+'…' : c.indicadores) : '—';
+            row.insertCell(5).innerText = objShort;
+            row.insertCell(6).innerText = indShort;
+            
+            const btnCell = row.insertCell(7);
+            const btnDel = document.createElement('button');
+            btnDel.innerText = '🗑';
+            btnDel.style.background = '#fee2e2';
+            btnDel.style.border = 'none';
+            btnDel.style.borderRadius = '30px';
+            btnDel.style.padding = '4px 12px';
+            btnDel.style.cursor = 'pointer';
+            btnDel.style.fontSize = '0.7rem';
+            btnDel.onclick = async () => {
+                if(confirm(`Remover "${c.nome_comercial}"?`)) {
+                    await deletarContrato(c.id);
+                    showMessage(`✅ Contrato removido`);
+                    await carregarContratos();
+                    await atualizarIndicadoresHome();
+                }
+            };
+            btnCell.appendChild(btnDel);
+        });
+        await atualizarIndicadoresHome();
+    }
+
+    // --- Cálculo de indicadores para dashboard (resumo) ---
+    async function atualizarIndicadoresHome() {
+        const contratos = getContratos();
+        const total = contratos.length;
+        const totalVisitas = contratos.reduce((acc, c) => acc + (c.n_visitas || 0), 0);
+        const somaValor = contratos.reduce((acc, c) => acc + (c.valor || 0), 0);
+        const mediaVisitas = total > 0 ? (totalVisitas / total).toFixed(1) : 0;
+        
+        const totalEl = document.getElementById('totalContratos');
+        const visitasEl = document.getElementById('totalVisitas');
+        const valorTotalEl = document.getElementById('valorTotal');
+        const mediaEl = document.getElementById('mediaVisitas');
+        
+        if(totalEl) totalEl.innerText = total;
+        if(visitasEl) visitasEl.innerText = totalVisitas;
+        if(valorTotalEl) valorTotalEl.innerText = `€ ${somaValor.toFixed(2)}`;
+        if(mediaEl) mediaEl.innerText = mediaVisitas;
+    }
+
+    // --- Exportações ---
+    async function exportarCSV() {
+        const contratos = getContratos();
+        if(!contratos.length) { showMessage("Sem dados para exportar", true); return; }
+        const headers = ["Nome Comercial","Data","Cliente","Valor (€)","Nº Visitas","Objetivo","Indicadores"];
+        const rows = contratos.map(c => [
+            `"${(c.nome_comercial||'').replace(/"/g,'""')}"`,
+            `"${(c.data_contrato||'').replace(/"/g,'""')}"`,
+            `"${(c.cliente||'').replace(/"/g,'""')}"`,
+            `"${(c.valor||0)}"`,
+            `"${(c.n_visitas||0)}"`,
+            `"${(c.objetivo||'').replace(/"/g,'""')}"`,
+            `"${(c.indicadores||'').replace(/"/g,'""')}"`
+        ]);
+        const csv = [headers.join(','), ...rows.map(r=>r.join(','))].join('\n');
+        const blob = new Blob(["\uFEFF" + csv], {type: 'text/csv;charset=utf-8;'});
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = `haccp_contratos_${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showMessage(`Exportado ${contratos.length} registos`);
+    }
+
+    async function copiarTabela() {
+        const contratos = getContratos();
+        if(!contratos.length) { showMessage("Nada para copiar", true); return; }
+        let texto = "NOME COMERCIAL\tDATA\tCLIENTE\tVALOR(€)\tNº VISITAS\tOBJETIVO\tINDICADORES\n";
+        texto += "----------------------------------------------------------------------------------------------------------\n";
+        contratos.forEach(c => {
+            texto += `${c.nome_comercial||'-'}\t${c.data_contrato||'-'}\t${c.cliente||'-'}\t${c.valor||0}\t${c.n_visitas||0}\t${(c.objetivo||'-').substring(0,60)}\t${(c.indicadores||'-').substring(0,60)}\n`;
+        });
+        try {
+            await navigator.clipboard.writeText(texto);
+            showMessage(`📋 ${contratos.length} registos copiados`);
+        } catch(e) {
+            const ta = document.createElement('textarea');
+            ta.value = texto;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showMessage("Copiado (fallback)");
+        }
+    }
+
+    // --- Submit do formulário com novos campos ---
+    document.getElementById("clienteForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nomeComercial = document.getElementById('nome_comercial').value.trim();
+        if(!nomeComercial) { showMessage("Nome Comercial é obrigatório", true); return; }
+        
+        const dados = {
+            nome_comercial: nomeComercial,
+            data_contrato: document.getElementById('data_contrato').value,
+            cliente: document.getElementById('cliente').value.trim(),
+            valor: document.getElementById('valor').value,
+            n_visitas: document.getElementById('n_visitas').value,
+            objetivo: document.getElementById('objetivo').value.trim(),
+            indicadores: document.getElementById('indicadores').value.trim()
+        };
+        
+        const ok = salvarContrato(dados);
+        if(ok) {
+            showMessage("✅ Contrato registado com sucesso!");
+            document.getElementById("clienteForm").reset();
+            // atualizar data para hoje como padrão visual
+            if(!document.getElementById('data_contrato').value) {
+                const hoje = new Date().toISOString().slice(0,10);
+                document.getElementById('data_contrato').value = hoje;
+            }
+            if(!document.getElementById('list').classList.contains('hidden')) {
+                await carregarContratos();
+            }
+            await atualizarIndicadoresHome();
+        } else {
+            showMessage("Erro ao guardar", true);
+        }
+    });
+
+    function showSection(section) {
+        document.getElementById('home').classList.add('hidden');
+        document.getElementById('create').classList.add('hidden');
+        document.getElementById('list').classList.add('hidden');
+        document.getElementById(section).classList.remove('hidden');
+        if(section === 'list') carregarContratos();
+        if(section === 'home') atualizarIndicadoresHome();
+    }
+
+    // Inicialização com dados de exemplo (se vazio)
+    window.onload = async () => {
+        let contratos = getContratos();
+        if(contratos.length === 0) {
+            const sample = [
+                { id: 2001, nome_comercial: "HACCP Food Solutions", data_contrato: "2025-01-15", cliente: "Grupo Alimentar Centro", valor: 2450.00, n_visitas: 12, objetivo: "Auditorias mensais e plano HACCP completo", indicadores: "Conformidade ≥96%, ações corretivas <48h" },
+                { id: 2002, nome_comercial: "Controlo Safe", data_contrato: "2025-02-10", cliente: "Restaurante Central", valor: 1280.50, n_visitas: 6, objetivo: "Formação equipa e análise de perigos", indicadores: "100% formações realizadas, não conformidades reduzidas" },
+                { id: 2003, nome_comercial: "Qualidade Alimentar", data_contrato: "2025-03-01", cliente: "Catering Norte", valor: 3875.00, n_visitas: 24, objetivo: "Implementação de sistema HACCP e certificação", indicadores: "Redução de reclamações em 40%, visitas técnicas cumpridas" }
+            ];
+            localStorage.setItem('haccp_contratos', JSON.stringify(sample));
+        }
+        // definir data padrão no formulário (caso esteja vazio)
+        const hojeInput = document.getElementById('data_contrato');
+        if(hojeInput && !hojeInput.value) {
+            hojeInput.value = new Date().toISOString().slice(0,10);
+        }
+        await atualizarIndicadoresHome();
+    };
+</script>
+</body>
+</html>
